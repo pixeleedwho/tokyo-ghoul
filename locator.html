@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- Website template by freewebsitetemplates.com -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Human or Ghoul? | Tokyo Ghoul</title>
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+<body>
+    <div class="header">
+        <div>
+<a href="index.html" id="logo" class="tg-logo">
+    <span>東京喰種</span>
+    <strong>TOKYO GHOUL</strong>
+    <small>BETWEEN TWO WORLDS</small>
+</a>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">The Story</a></li>
+                <li><a href="collections.html">Characters</a></li>
+                <li><a href="blog.html">Ghoul Files</a></li>
+                <li class="selected"><a href="locator.html">Ghoul Quiz</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="body quiz-page">
+        <div>
+            <h2>Human or Ghoul?</h2>
+            <p>Which side of the world do you belong to?</p>
+
+            <img class="quiz-banner" src="images/mask.jpg" alt="Masked Kaneki">
+
+            <form id="ghoulQuiz">
+                <label for="visitorName">Enter your name:</label>
+                <input type="text" id="visitorName" placeholder="Your name" required>
+
+                <fieldset>
+                    <legend>01. What matters most to you?</legend>
+                    <label><input type="radio" name="q1" value="human" required> Protecting others</label>
+                    <label><input type="radio" name="q1" value="ghoul"> Survival</label>
+                    <label><input type="radio" name="q1" value="half"> Finding balance</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>02. How do you face danger?</legend>
+                    <label><input type="radio" name="q2" value="human" required> Avoid conflict</label>
+                    <label><input type="radio" name="q2" value="ghoul"> Fight back</label>
+                    <label><input type="radio" name="q2" value="half"> Adapt to the situation</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>03. Where would you belong?</legend>
+                    <label><input type="radio" name="q3" value="human" required> Human society</label>
+                    <label><input type="radio" name="q3" value="ghoul"> The ghoul world</label>
+                    <label><input type="radio" name="q3" value="half"> Between both worlds</label>
+                </fieldset>
+
+                <button type="submit">REVEAL YOUR IDENTITY</button>
+                <p id="quizResult" aria-live="polite"></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+    document.getElementById("ghoulQuiz").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("visitorName").value.trim();
+        const answers = new FormData(this);
+
+        let human = 0;
+        let ghoul = 0;
+
+        for (const answer of answers.values()) {
+            if (answer === "human") human++;
+            if (answer === "ghoul") ghoul++;
+        }
+
+        let result;
+
+        if (!name) {
+            result = "Please enter your name.";
+        } else if (human >= 2) {
+            result = name + ", you are HUMAN. Your humanity is your greatest strength.";
+        } else if (ghoul >= 2) {
+            result = name + ", you are a GHOUL. Survival is your strongest instinct.";
+        } else {
+            result = name + ", you are a HALF-GHOUL. Like Kaneki, you belong between two worlds.";
+        }
+
+        document.getElementById("quizResult").textContent = result;
+    });
+    </script>
+
+<div class="footer tg-footer">
+    <div>
+        <h3>TOKYO GHOUL — BETWEEN TWO WORLDS</h3>
+        <p>Created by Arannak Mantak Labib</p>
+        <p>Student ID: 25229509</p>
+        <p>Tokyo International University</p>
+        <p>Unofficial Fan Website | Academic Project</p>
+    </div>
+</div>
+</body>
+</html>
